@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="el"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;WhenNow - Web App&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { width: 100%; max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif; padding: 20px; box-sizing: border-box; background-color: #f9f9f9; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hidden { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.input-group { margin-bottom: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.input-group label { display: block; margin-bottom: 5px; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.input-group input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button { background-color: #ff6600; color: white; border: none; padding: 10px 15px; width: 100%; cursor: pointer; font-weight: bold; border-radius: 4px; font-size: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:hover { background-color: #e55c00; }</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Στυλ για τον πίνακα 5x5 */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table.grid-5x5 { width: 100%; border-collapse: collapse; margin: 15px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table.grid-5x5 td { border: 1px solid #ccc; padding: 6px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table.grid-5x5 input { width: 100%; border: none; text-align: center; padding: 8px; box-sizing: border-box; font-size: 15px; background: #fff; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table.grid-5x5 input:focus { outline: 2px solid #ff6600; background: #fff8f0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Οθόνη Σύνδεσης --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="login-view" class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;WhenNow - Είσοδος&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="input-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label for="email"&gt;Email&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="email" id="email" placeholder="admin@example.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="input-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label for="password"&gt;Κωδικός&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="password" id="password" placeholder="••••••••"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="login-btn"&gt;Σύνδεση&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Οθόνη Διαχειριστή (Admin View) με Πίνακα 5x5 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="admin-view" class="card hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Πίνακας Διαχειριστή - Πίνακας 5x5&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size: 14px; color: #666;"&gt;Συμπλήρωσε τις τιμές και πάτησε αποθήκευση:&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table class="grid-5x5" id="editable-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Δημιουργείται δυναμικά από την JavaScript --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/table&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="save-grid-btn" style="margin-bottom: 10px;"&gt;Αποθήκευση Αλλαγών&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="logout-btn" style="background-color: #555;"&gt;Αποσύνδεση&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Φορτώσεις Firebase SDK (Compat Version για απλότητα) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const firebaseConfig = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>apiKey: "ΤΟ_API_KEY_ΣΟΥ",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>authDomain: "when-866a5.firebaseapp.com",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>projectId: "when-866a5",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>storageBucket: "when-866a5.firebasestorage.app",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messagingSenderId: "93133829694",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appId: "1:93133829694:web:de8c9633218f4972b1436f"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>firebase.initializeApp(firebaseConfig);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const auth = firebase.auth();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const db = firebase.firestore();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function buildGrid(data = {}) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const table = document.getElementById('editable-grid');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>table.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let r = 0; r &lt; 5; r++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const row = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let c = 0; c &lt; 5; c++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cell = document.createElement('td');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const input = document.createElement('input');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.type = 'text';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.dataset.row = r;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.dataset.col = c;</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cellKey = `r${r}c${c}`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data[cellKey] !== undefined) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.value = data[cellKey];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>cell.appendChild(input);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>row.appendChild(cell);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>table.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('login-btn').addEventListener('click', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const email = document.getElementById('email').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const password = document.getElementById('password').value;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await auth.signInWithEmailAndPassword(email, password);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('login-view').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('admin-view').classList.remove('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const gridDoc = await db.collection("Settings").doc("gridData").get();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const gridValues = gridDoc.exists ? gridDoc.data() : {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>buildGrid(gridValues);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error("Auth error:", error);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("Login failed: " + error.message);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('save-grid-btn').addEventListener('click', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const inputs = document.querySelectorAll('#editable-grid input');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gridData = {};</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>inputs.forEach(input =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const r = input.dataset.row;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const c = input.dataset.col;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gridData[`r${r}c${c}`] = input.value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await db.collection("Settings").doc("gridData").set(gridData);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("Ο πίνακας αποθηκεύτηκε επιτυχώς!");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error("Σφάλμα αποθήκευσης:", error);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("Αποτυχία αποθήκευσης: " + error.message);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('logout-btn').addEventListener('click', () =&gt; {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>auth.signOut().then(() =&gt; location.reload());<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
